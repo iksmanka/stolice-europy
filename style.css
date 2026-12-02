@@ -106,3 +106,34 @@ html{scroll-behavior:auto}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8275a6;outline-offset:3px}
 @media(max-width:650px){.lesson-picker{padding:18px 10px}.lesson-picker .filters{gap:8px}.filters button{font-size:13px;padding:10px 4px;gap:4px}.menu-button{font-size:15px;padding:12px 14px}.toolbar>.pill{font-size:13px}.writing-mode .toolbar{flex-wrap:wrap!important}.game .icon svg{width:30px;height:30px}}
 .map-tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.map-tools button{font-size:14px;min-height:44px}.map-scroll{overflow:auto;border:1px solid #bdcfc9;border-radius:16px;background:#e9f2f7;max-height:65vh;overscroll-behavior:contain}.map-stage{position:relative;width:100%;min-width:100%;line-height:0}.map-stage svg{display:block;width:100%;height:auto}.map-land{fill:#f6f7ed;stroke:#8da79b;stroke-width:1;vector-effect:non-scaling-stroke}.map-candidate{fill:#dbd4ec}.map-water{fill:#617f8c;font:14px sans-serif;letter-spacing:2px}.map-leader{stroke:#665486;stroke-width:2;vector-effect:non-scaling-stroke}.map-dot{fill:#514267;stroke:white;stroke-width:1}.map-pin,.capital-pin{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;min-width:36px;padding:0;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#61517d;color:white;font-size:16px;font-weight:800;line-height:1;box-shadow:0 2px 6px #243d3833}.map-pin:hover:not(:disabled){transform:translate(-50%,-50%);background:#44365d}.map-pin.pin-good{background:#356e4d}.map-pin.pin-retry{background:#ddd4eb;color:#514267}.map-source{font-size:14px;margin-top:24px;color:#526b65}.map-source p{font-size:14px}.map-source a{color:inherit}.map-scroll+.sub{margin-bottom:20px}
+
+/* Map rounds: keep the map, answers and next action together in the viewport. */
+body:has(.map-round)>header,body:has(.map-round)>footer{display:none}
+body:has(.map-round) main{height:100dvh;margin:0 auto;padding:8px 12px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+body:has(.map-round) main>.toolbar{margin:0;flex-wrap:nowrap;gap:6px;flex-shrink:0}
+body:has(.map-round) .menu-button{padding:9px 12px;min-height:44px;font-size:14px}
+body:has(.map-round) .pill{font-size:12px;padding:8px;white-space:nowrap}
+.map-round{width:100%;max-width:820px;min-height:0;flex:1;display:flex;flex-direction:column;padding:12px 16px;border-radius:18px;gap:6px}
+.map-round .eyebrow{font-size:11px;letter-spacing:1px}
+.map-round .toolbar{margin:0;font-size:12px;flex-wrap:nowrap}
+.map-round .question{font-size:clamp(18px,3vw,26px);margin:0;line-height:1.2}
+.map-round>p{margin:0;font-size:12px;line-height:1.3}
+.map-round .map-tools{margin:0;gap:6px;justify-content:center}
+.map-round .map-tools button{padding:7px 12px;min-height:36px;font-size:12px}
+.map-round .map-scroll{flex:1;min-height:70px;max-height:none;position:relative;display:flex;align-items:flex-start;justify-content:flex-start}
+.map-round .map-stage{min-width:0;flex-shrink:0;margin:auto;aspect-ratio:832/533}
+.map-round .map-hint{display:none}
+.map-round .map-source{font-size:11px;margin:0;flex-shrink:0}
+.map-round .map-source[open]{position:absolute;background:white;z-index:5;inset:15% 16px auto;padding:16px;border:1px solid #bdcfc9;border-radius:16px;max-height:70dvh;overflow:auto}
+.map-dock{flex-shrink:0;display:grid;gap:6px}
+.map-dock .options{gap:6px}
+.map-dock .option{min-height:44px;padding:6px;font-size:14px;line-height:1.15}
+.map-dock .feedback:empty{display:none}
+.map-dock .feedback{margin:0;padding:5px 8px;min-height:0;font-size:13px;line-height:1.2}
+.map-dock .feedback-title{font-size:12px;margin:0;line-height:1.2;gap:5px}
+.map-dock .feedback-title>.ui-symbol{width:20px;height:20px;flex-basis:20px;padding:3px}
+.map-dock .next{width:100%;min-height:44px;margin:0;padding:9px 12px;font-size:14px}
+.map-dock .next:disabled{background:#e2eae6;color:#677c74}
+.map-pin,.capital-pin{width:20px;height:20px;min-width:20px;font-size:11px;border-width:1px;box-shadow:0 1px 3px #243d3822}
+.map-pin::after{content:'';position:absolute;inset:-8px;border-radius:50%}
+@media(max-height:600px){.map-round{padding:6px 10px;gap:3px}.map-round>p,.map-round>.eyebrow,.map-source{display:none}.map-round .question{font-size:18px}.map-dock{gap:3px}.map-dock .option{min-height:38px}.map-dock .options{grid-template-columns:repeat(4,minmax(0,1fr))}}
