@@ -137,3 +137,10 @@ body:has(.map-round) .pill{font-size:12px;padding:8px;white-space:nowrap}
 .map-pin,.capital-pin{width:20px;height:20px;min-width:20px;font-size:11px;border-width:1px;box-shadow:0 1px 3px #243d3822}
 .map-pin::after{content:'';position:absolute;inset:-8px;border-radius:50%}
 @media(max-height:600px){.map-round{padding:6px 10px;gap:3px}.map-round>p,.map-round>.eyebrow,.map-source{display:none}.map-round .question{font-size:18px}.map-dock{gap:3px}.map-dock .option{min-height:38px}.map-dock .options{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Color map: raised outline is drawn after all neighboring countries. */
+.color-map .map-target{fill:none;stroke:#183c37;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.map-target-ring{fill:#fff6;stroke:#183c37;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.target-number{background:#183c37;pointer-events:none}
+.map-revealed .map-target,.map-revealed .map-target-ring{stroke:#148244}
+.map-revealed .target-number{background:#148244}
